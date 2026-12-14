@@ -12,19 +12,28 @@ class OrderService
 
     public function deliver(Order $order, ?int $userId = null): void
     {
-        if ($order->status === 'entregado' || $order->status === 'cancelado') {
-            return;
-        }
-
         DB::transaction(function () use ($order, $userId) {
-            $lockedOrder = Order::with('items.product')->whereKey($order->id)->lockForUpdate()->firstOrFail();
+            $lockedOrder = Order::with('items')->whereKey($order->id)->lockForUpdate()->firstOrFail();
+
+            if (in_array($lockedOrder->status, ['entregado', 'cancelado'], true)) {
+                return;
+            }
+
             foreach ($lockedOrder->items as $item) {
                 $product = Product::whereKey($item->product_id)->lockForUpdate()->firstOrFail();
-                if ($item->quantity > $product->stock) {
+
+                if ((int) $item->quantity > (int) $product->stock) {
                     throw new \RuntimeException('Stock insuficiente para el producto '.$product->name.'.');
                 }
-                $this->inventory->movement($product, 'salida', (int) $item->quantity, $product->stock - $item->quantity, $userId, 'Salida por pedido '.$lockedOrder->number);
+
+                $this->inventory->exit(
+                    $product,
+                    (int) $item->quantity,
+                    $userId,
+                    'Salida por pedido '.$lockedOrder->number
+                );
             }
+
             $lockedOrder->status = 'entregado';
             $lockedOrder->save();
         });

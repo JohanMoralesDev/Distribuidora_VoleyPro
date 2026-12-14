@@ -9,6 +9,7 @@ use App\Models\Supplier;
 use App\Services\InventoryService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
 use RuntimeException;
 
 class PurchaseController extends Controller
@@ -52,7 +53,7 @@ class PurchaseController extends Controller
             $purchase = Purchase::create([
                 'supplier_id' => $data['supplier_id'],
                 'user_id' => $request->user()->id,
-                'number' => 'COM-'.now()->format('YmdHis').'-'.str()->lower(str()->random(4)),
+                'number' => 'COM-'.now()->format('YmdHis').'-'.Str::lower(Str::random(4)),
                 'status' => 'borrador',
                 'total' => $total,
                 'purchase_date' => $data['purchase_date'],

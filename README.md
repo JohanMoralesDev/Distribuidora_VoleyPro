@@ -38,14 +38,14 @@ Sistema web para administrar una distribuidora de artículos de voleibol. Está 
 
 4. Crear la base de datos `volleypro` en MySQL y ajustar `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME` y `DB_PASSWORD` en `.env`.
 
-4. Ejecutar migraciones y datos de demostración:
+5. Ejecutar migraciones y datos de demostración:
 
    ```bash
    php artisan migrate --seed
    php artisan storage:link
    ```
 
-5. Compilar recursos y arrancar Laravel:
+6. Compilar recursos y arrancar Laravel:
 
    ```bash
    npm run build

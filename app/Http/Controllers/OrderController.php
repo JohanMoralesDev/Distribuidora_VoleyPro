@@ -8,6 +8,7 @@ use App\Models\Product;
 use App\Services\OrderService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
 use RuntimeException;
 
 class OrderController extends Controller
@@ -72,7 +73,7 @@ class OrderController extends Controller
                 $order = Order::create([
                     'customer_id' => $data['customer_id'] ?? null,
                     'user_id' => $request->user()->id,
-                    'number' => 'PED-'.now()->format('YmdHis').'-'.str()->lower(str()->random(4)),
+                    'number' => 'PED-'.now()->format('YmdHis').'-'.Str::lower(Str::random(4)),
                     'status' => 'pendiente',
                     'subtotal' => $subtotal,
                     'discount' => $discount,

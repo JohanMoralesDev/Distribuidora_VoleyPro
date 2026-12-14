@@ -44,14 +44,14 @@ Sistema web para administrar una distribuidora de artículos de voleibol. Está 
    composer update laravel/sanctum
    ```
 
-6. Ejecutar migraciones y datos de demostración:
+5. Ejecutar migraciones y datos de demostración:
 
    ```bash
    php artisan migrate --seed
    php artisan storage:link
    ```
 
-7. Compilar recursos y arrancar Laravel:
+6. Compilar recursos y arrancar Laravel:
 
    ```bash
    npm run build

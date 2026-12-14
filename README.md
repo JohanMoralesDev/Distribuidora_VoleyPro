@@ -20,10 +20,10 @@ Sistema web para administrar una distribuidora de artículos de voleibol. Está 
    cd Distribuidora_VoleyPro
    ```
 
-2. Instalar dependencias PHP y JavaScript:
+2. Instalar Sanctum y las dependencias PHP/JavaScript. Como esta rama agrega Sanctum a `composer.json`, este comando actualiza también `composer.lock`:
 
    ```bash
-   composer install
+   composer update laravel/sanctum -W
    npm install
    ```
 
@@ -38,20 +38,14 @@ Sistema web para administrar una distribuidora de artículos de voleibol. Está 
 
 4. Crear la base de datos `volleypro` en MySQL y ajustar `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME` y `DB_PASSWORD` en `.env`.
 
-5. Instalar Sanctum y actualizar el archivo de bloqueo de Composer, ya que esta rama incorpora la dependencia en `composer.json`:
-
-   ```bash
-   composer update laravel/sanctum
-   ```
-
-5. Ejecutar migraciones y datos de demostración:
+4. Ejecutar migraciones y datos de demostración:
 
    ```bash
    php artisan migrate --seed
    php artisan storage:link
    ```
 
-6. Compilar recursos y arrancar Laravel:
+5. Compilar recursos y arrancar Laravel:
 
    ```bash
    npm run build

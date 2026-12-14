@@ -1,0 +1,49 @@
+{
+  "info": {
+    "name": "VolleyPro API v1",
+    "description": "Colección para validar autenticación Sanctum, CRUD de productos y consulta de ubicaciones de Colombia.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "base_url", "value": "http://127.0.0.1:8000" },
+    { "key": "token", "value": "" },
+    { "key": "product_id", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Autenticación",
+      "item": [
+        {
+          "name": "1. Login y guardar token",
+          "event": [{ "listen": "test", "script": { "exec": ["pm.test('Login correcto', function () { pm.response.to.have.status(200); });", "const body = pm.response.json();", "if (body.access_token) pm.collectionVariables.set('token', body.access_token);"], "type": "text/javascript" } }],
+          "request": { "method": "POST", "header": [{ "key": "Accept", "value": "application/json" }, { "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"email\": \"admin@volleypro.com\",\n  \"password\": \"CAMBIAR_POR_LA_CLAVE_LOCAL\",\n  \"device_name\": \"Postman\"\n}" }, "url": "{{base_url}}/api/v1/auth/login" }
+        },
+        {
+          "name": "2. Usuario autenticado",
+          "request": { "method": "GET", "header": [{ "key": "Accept", "value": "application/json" }, { "key": "Authorization", "value": "Bearer {{token}}" }], "url": "{{base_url}}/api/v1/auth/me" }
+        },
+        {
+          "name": "3. Cerrar sesión y revocar token",
+          "request": { "method": "POST", "header": [{ "key": "Accept", "value": "application/json" }, { "key": "Authorization", "value": "Bearer {{token}}" }], "url": "{{base_url}}/api/v1/auth/logout" }
+        }
+      ]
+    },
+    {
+      "name": "Productos (requiere token)",
+      "item": [
+        { "name": "4. Listar productos", "request": { "method": "GET", "header": [{ "key": "Accept", "value": "application/json" }, { "key": "Authorization", "value": "Bearer {{token}}" }], "url": "{{base_url}}/api/v1/products?per_page=10" } },
+        { "name": "5. Consultar producto por ID", "request": { "method": "GET", "header": [{ "key": "Accept", "value": "application/json" }, { "key": "Authorization", "value": "Bearer {{token}}" }], "url": "{{base_url}}/api/v1/products/{{product_id}}" } },
+        { "name": "6. Crear producto", "event": [{ "listen": "test", "script": { "exec": ["pm.test('Producto creado', function () { pm.response.to.have.status(201); });", "const body = pm.response.json();", "if (body.data && body.data.id) pm.collectionVariables.set('product_id', body.data.id);"], "type": "text/javascript" } }], "request": { "method": "POST", "header": [{ "key": "Accept", "value": "application/json" }, { "key": "Authorization", "value": "Bearer {{token}}" }, { "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"category_id\": 1,\n  \"name\": \"Balón de voleibol API\",\n  \"sku\": \"API-VOL-001\",\n  \"price\": 120000,\n  \"sale_price\": 110000,\n  \"stock\": 8,\n  \"minimum_stock\": 2,\n  \"is_active\": true\n}" }, "url": "{{base_url}}/api/v1/products" } },
+        { "name": "7. Actualizar producto", "request": { "method": "PUT", "header": [{ "key": "Accept", "value": "application/json" }, { "key": "Authorization", "value": "Bearer {{token}}" }, { "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"category_id\": 1,\n  \"name\": \"Balón de voleibol actualizado\",\n  \"sku\": \"API-VOL-001\",\n  \"price\": 125000,\n  \"sale_price\": 115000,\n  \"stock\": 10,\n  \"minimum_stock\": 3,\n  \"is_active\": true\n}" }, "url": "{{base_url}}/api/v1/products/{{product_id}}" } },
+        { "name": "8. Desactivar producto", "request": { "method": "DELETE", "header": [{ "key": "Accept", "value": "application/json" }, { "key": "Authorization", "value": "Bearer {{token}}" }], "url": "{{base_url}}/api/v1/products/{{product_id}}" } }
+      ]
+    },
+    {
+      "name": "API externa Colombia",
+      "item": [
+        { "name": "9. Consultar departamentos", "request": { "method": "GET", "header": [{ "key": "Accept", "value": "application/json" }], "url": "{{base_url}}/api/v1/locations/departments" } },
+        { "name": "10. Consultar municipios de un departamento (ejemplo ID 11)", "request": { "method": "GET", "header": [{ "key": "Accept", "value": "application/json" }], "url": "{{base_url}}/api/v1/locations/departments/11/cities" } }
+      ]
+    }
+  ]
+}
